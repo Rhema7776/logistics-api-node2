@@ -1,12 +1,3 @@
-// const express = require("express");
-
-// const app = express();
-
-// app.listen(3000, () => {
-//     console.log("Server running on port 3000");
-// });
-
-// // Routes - they tell the server how to respond
 const express = require("express");
 
 const app = express();
@@ -14,7 +5,7 @@ const app = express();
 app.use(express.json()); //without it "req.body" is undefined( While adding a POST Route ). It is JSON middleware
 
 // // Routes 
-// app.get - means , when sombody visits /, execute this code
+
 app.get("/", (req, res) => {
     res.send("Hello Rhema");
 });
@@ -76,21 +67,52 @@ app.get("/about", (req, res) => {
 });
 
 // Logistics Route
+// ===============================
+// Shipments Routes
+// ===============================
+
+// Get All Shipments
 app.get("/shipments", (req, res) => {
+
     res.json([
         {
             id: 1,
             customer: "Grace",
+            pickup: "Ikeja",
+            destination: "Lekki",
             status: "Pending"
         },
         {
             id: 2,
             customer: "Michael",
+            pickup: "Abuja",
+            destination: "Maitama",
             status: "Delivered"
         }
     ]);
+
 });
-// Update existing shipment
+
+// Get One Shipment
+app.get("/shipments/:id", (req, res) => {
+
+    res.json({
+        shipmentId: req.params.id
+    });
+
+});
+
+// Create Shipment
+app.post("/shipments", (req, res) => {
+
+    res.json({
+        message: "Shipment created successfully",
+        shipment: req.body
+    });
+
+});
+
+// Update Shipment
 app.put("/shipments/:id", (req, res) => {
 
     res.json({
@@ -101,9 +123,18 @@ app.put("/shipments/:id", (req, res) => {
 
 });
 
-// Drivers Routes
+// Delete Shipment
+app.delete("/shipments/:id", (req, res) => {
 
-//Driver List
+    res.json({
+        message: "Shipment deleted successfully",
+        shipmentId: req.params.id
+    });
+
+});
+// Drivers Routes
+// ===============================
+// Get All Drivers
 app.get("/drivers", (req, res) => {
 
     res.json([
@@ -111,18 +142,21 @@ app.get("/drivers", (req, res) => {
             id: 1,
             name: "James",
             vehicle: "Toyota Hiace",
+            phone: "08012345678",
             status: "Available"
         },
         {
             id: 2,
             name: "Sarah",
             vehicle: "Mercedes Sprinter",
+            phone: "08087654321",
             status: "On Delivery"
         }
     ]);
 
 });
-// Find Driver
+
+// Get Single Driver
 app.get("/drivers/:id", (req, res) => {
 
     res.json({
@@ -131,18 +165,31 @@ app.get("/drivers/:id", (req, res) => {
     });
 
 });
-// Add Driver
+
+// Create Driver
 app.post("/drivers", (req, res) => {
 
     const driver = req.body;
 
     res.json({
-        message: "Driver added successfully",
+        message: "Driver created successfully",
         driver
     });
 
 });
-// Delete a driver
+
+// Update Driver
+app.put("/drivers/:id", (req, res) => {
+
+    res.json({
+        message: "Driver updated successfully",
+        driverId: req.params.id,
+        updatedData: req.body
+    });
+
+});
+
+// Delete Driver
 app.delete("/drivers/:id", (req, res) => {
 
     res.json({
