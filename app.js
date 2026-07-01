@@ -2,8 +2,16 @@ const express = require("express");
 
 const app = express();
 
-app.use(express.json()); //without it "req.body" is undefined( While adding a POST Route ). It is JSON middleware
+// app.use(express.json()); //without it "req.body" is undefined( While adding a POST Route ). It is JSON middleware
 
+app.use((req, res, next) => {
+
+    console.log("Middleware Executed");
+    req.company = "Rhema Logistics";
+
+    next();
+
+});
 // // Routes 
 
 app.get("/", (req, res) => {
@@ -63,9 +71,16 @@ app.get("/users/:userId/orders/:orderId", (req, res) => {
 });
 
 app.get("/about", (req, res) => {
-    res.send("Learning Express.js");
-});
 
+    res.json({
+
+        company: req.company,
+
+        message: "Learning Express.js"
+
+    });
+
+});
 // Logistics Route
 // ===============================
 // Shipments Routes
