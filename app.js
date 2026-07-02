@@ -1,8 +1,9 @@
 const express = require("express");
 
 const app = express();
+const userRoutes = require("./routes/users");
 
-// app.use(express.json()); //without it "req.body" is undefined( While adding a POST Route ). It is JSON middleware
+app.use(express.json()); //without it "req.body" is undefined( While adding a POST Route ). It is JSON middleware
 
 app.use((req, res, next) => {
 
@@ -12,63 +13,14 @@ app.use((req, res, next) => {
     next();
 
 });
+
+app.use("/users", userRoutes);
 // // Routes 
 
 app.get("/", (req, res) => {
     res.send("Hello Rhema");
 });
 
-// Users Route 
-app.get("/users", (req, res) => {
-    // res.send("Users Route");
-    res.json([
-        {
-            id: 1,
-            name: "Rhema"
-        },
-        {
-            id:2,
-            name: "John"
-        }
-    ]);
-});
-
-
-app.post("/users", (req, res) => {
-
-    console.log(req.body);
-    
-    const user = req.body;
-
-    res.json({
-        message: "User created successfully",
-        user: user
-    });
-
-});
-
-
-app.get("/users/:id", (req, res) => {
-
-    const id = req.params.id;
-
-    res.json({
-        message: "User retrieved successfully",
-        userId: id
-    });
-
-});
-
-// Users and Orders Route 
-
-app.get("/users/:userId/orders/:orderId", (req, res) => {
-
-    res.json({
-        user: req.params.userId,
-        order: req.params.orderId
-    });
-
-});
 
 app.get("/about", (req, res) => {
 
@@ -81,6 +33,7 @@ app.get("/about", (req, res) => {
     });
 
 });
+
 // Logistics Route
 // ===============================
 // Shipments Routes
@@ -188,7 +141,7 @@ app.post("/drivers", (req, res) => {
 
     res.json({
         message: "Driver created successfully",
-        driver
+        driver: req.body
     });
 
 });
